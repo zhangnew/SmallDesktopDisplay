@@ -1380,6 +1380,7 @@ void setup()
     LCD_Rotation = EEPROM.read(Ro_addr);
 
   pinMode(LCD_BL_PIN, OUTPUT);
+  analogWriteRange(1023); // 恢复 2.x 量程：core 3.x 默认 255 会把 523 夹成满高电平，低电平点亮的背光=灭
   analogWrite(LCD_BL_PIN, 1023 - (LCD_BL_PWM * 10));
 
   tft.begin();          /* TFT init */
